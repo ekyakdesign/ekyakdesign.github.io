@@ -1123,7 +1123,38 @@
       .secao-compra-rapida .atendimento-telefone { font-size: 1.28rem; }
     }
 
-    </style>
+    
+    /* PORTFÓLIO EKYAK — conceitos visuais */
+    .portfolio-section{max-width:1240px;margin:88px auto 30px;padding:0 24px}
+    .portfolio-intro{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}
+    .portfolio-kicker{display:inline-flex;align-items:center;gap:8px;color:#7dd3fc;font-size:.75rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+    .portfolio-kicker:before{content:"";width:24px;height:1px;background:#38bdf8;box-shadow:0 0 10px #38bdf8}
+    .portfolio-intro h2{font-size:clamp(2rem,4vw,2.8rem);font-weight:850;letter-spacing:-1.2px;color:#fff}
+    .portfolio-intro h2 span{background:linear-gradient(90deg,#38bdf8,#2563eb);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .portfolio-intro p{max-width:480px;color:var(--text-muted);line-height:1.65;font-size:.98rem}
+    .portfolio-filters{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 24px}
+    .portfolio-filter{border:1px solid var(--border-color);background:#09101d;color:#a8b7cc;padding:9px 17px;border-radius:999px;font-weight:700;font-size:.82rem;cursor:pointer;transition:.2s}
+    .portfolio-filter:hover,.portfolio-filter.ativo{background:linear-gradient(135deg,#2563eb,#1645a8);color:#fff;border-color:#38bdf8;box-shadow:0 5px 18px #2563eb35}
+    .portfolio-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+    .portfolio-card{min-width:0;background:linear-gradient(155deg,#0b1424,#070b13);border:1px solid rgba(56,189,248,.19);border-radius:20px;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
+    .portfolio-card:hover{transform:translateY(-6px);border-color:rgba(56,189,248,.65);box-shadow:0 22px 45px #071a3c80}
+    .portfolio-art{height:260px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:22px}
+    .portfolio-art:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(2,6,14,.42));pointer-events:none}
+    .portfolio-art svg{width:100%;height:100%;max-height:220px;position:relative;z-index:1;filter:drop-shadow(0 14px 22px #0008)}
+    .portfolio-label{position:absolute;top:15px;left:15px;z-index:2;padding:6px 10px;border:1px solid #7dd3fc55;border-radius:999px;background:#06101ddd;color:#a5eaff;font-size:.65rem;font-weight:800;letter-spacing:1px}
+    .portfolio-card-body{padding:20px 21px 22px}
+    .portfolio-type{color:#38bdf8;font-size:.7rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+    .portfolio-card h3{font-size:1.2rem;color:#fff;margin:8px 0}
+    .portfolio-card p{font-size:.88rem;line-height:1.6;color:var(--text-muted);min-height:44px}
+    .portfolio-card-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding-top:15px;border-top:1px solid #38bdf81c}
+    .portfolio-concept{font-size:.7rem;color:#7c91ad}
+    .portfolio-cta{color:#7dd3fc;text-decoration:none;font-size:.82rem;font-weight:800;white-space:nowrap}
+    .portfolio-cta:hover{color:#fff}
+    .portfolio-note{margin-top:18px;color:#71839d;font-size:.76rem;line-height:1.5}
+    @media(max-width:900px){.portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.portfolio-intro{align-items:start;flex-direction:column}}
+    @media(max-width:600px){.portfolio-section{margin:64px auto 20px;padding:0 16px}.portfolio-grid{grid-template-columns:1fr;gap:16px}.portfolio-art{height:230px}.portfolio-card p{min-height:0}.portfolio-card-body{padding:18px}.portfolio-filters{gap:7px}.portfolio-filter{padding:8px 13px;font-size:.78rem}}
+
+  </style>
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2" />
 </head>
 <body>
@@ -1138,7 +1169,8 @@
     </a>
     <nav class="nav-menu">
       <a href="#catalogo">Catálogo</a>
-      <a href="#transformacao">Exemplos</a>
+      <a href="#portfolio">Portfólio</a>
+      <a href="#transformacao">Antes e Depois</a>
       <a href="#depoimentos">Depoimentos</a>
       <a href="#faq">FAQ</a>
       <a href="#contato">Contato</a>
@@ -1346,6 +1378,86 @@
         </div>
       </article>
     </div>
+
+
+    <!-- Portfólio: estudos conceituais autorais -->
+    <section class="portfolio-section" id="portfolio">
+      <div class="portfolio-intro">
+        <div>
+          <span class="portfolio-kicker">Universo criativo Ekyak</span>
+          <h2>Ideias que ganham <span>identidade.</span></h2>
+        </div>
+        <p>Uma seleção de estudos visuais para mostrar possibilidades de identidade, direção de arte e composição. Cada conceito explora uma personalidade visual diferente.</p>
+      </div>
+      <div class="portfolio-filters" role="group" aria-label="Filtrar estudos do portfólio">
+        <button class="portfolio-filter ativo" type="button" data-portfolio-filter="todos" aria-pressed="true">Todos</button>
+        <button class="portfolio-filter" type="button" data-portfolio-filter="identidade" aria-pressed="false">Identidade visual</button>
+        <button class="portfolio-filter" type="button" data-portfolio-filter="arte" aria-pressed="false">Direção de arte</button>
+        <button class="portfolio-filter" type="button" data-portfolio-filter="campanha" aria-pressed="false">Artes digitais</button>
+      </div>
+      <div class="portfolio-grid">
+        <article class="portfolio-card" data-portfolio-category="identidade">
+          <div class="portfolio-art" style="background:radial-gradient(ellipse at 50% 45%,#174a83 0%,#0b1d39 43%,#050a13 100%)">
+            <span class="portfolio-label">ESTUDO 01 · IDENTIDADE</span>
+            <svg viewBox="0 0 420 230" role="img" aria-label="Conceito de identidade visual tecnológica NEXA">
+              <defs><linearGradient id="nexa" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a5f3fc"/><stop offset=".48" stop-color="#38bdf8"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>
+              <circle cx="210" cy="104" r="76" fill="none" stroke="#38bdf8" stroke-opacity=".18" stroke-width="1"/>
+              <circle cx="210" cy="104" r="62" fill="none" stroke="#38bdf8" stroke-opacity=".25" stroke-dasharray="3 8"/>
+              <path d="M162 139V68l48 71V68M258 139V68l-48 71" fill="none" stroke="url(#nexa)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="210" y="184" text-anchor="middle" fill="#f8fafc" font-size="27" font-weight="800" letter-spacing="8" font-family="Arial,sans-serif">NEXA</text>
+              <text x="210" y="203" text-anchor="middle" fill="#7dd3fc" font-size="8" letter-spacing="4" font-family="Arial,sans-serif">DIGITAL SYSTEMS</text>
+            </svg>
+          </div>
+          <div class="portfolio-card-body">
+            <span class="portfolio-type">Identidade visual</span>
+            <h3>NEXA — Tecnologia</h3>
+            <p>Uma linguagem geométrica e contemporânea, com símbolo marcante e atmosfera digital.</p>
+            <div class="portfolio-card-footer"><span class="portfolio-concept">Conceito autoral</span><a class="portfolio-cta" target="_blank" rel="noopener noreferrer" href="https://wa.me/5542998058786?text=Olá!%20Quero%20conversar%20sobre%20uma%20identidade%20visual%20inspirada%20no%20conceito%20NEXA.">Criar algo assim ↗</a></div>
+          </div>
+        </article>
+        <article class="portfolio-card" data-portfolio-category="arte">
+          <div class="portfolio-art" style="background:radial-gradient(ellipse at 50% 50%,#473326 0%,#211a19 48%,#090b10 100%)">
+            <span class="portfolio-label">ESTUDO 02 · DIREÇÃO DE ARTE</span>
+            <svg viewBox="0 0 420 230" role="img" aria-label="Conceito editorial de marca de café NOIR">
+              <defs><linearGradient id="noir" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4dfb7"/><stop offset="1" stop-color="#b78b52"/></linearGradient></defs>
+              <rect x="103" y="23" width="214" height="184" rx="3" fill="#171512" stroke="#c9a878" stroke-opacity=".8"/>
+              <rect x="112" y="32" width="196" height="166" fill="none" stroke="#c9a878" stroke-opacity=".4"/>
+              <circle cx="210" cy="89" r="30" fill="none" stroke="url(#noir)" stroke-width="1.4"/>
+              <path d="M195 89q15-27 30 0q-15 27-30 0Z" fill="none" stroke="url(#noir)" stroke-width="2"/>
+              <text x="210" y="147" text-anchor="middle" fill="#f4dfb7" font-size="34" font-family="Georgia,serif" letter-spacing="5">NOIR</text>
+              <path d="M151 160H269" stroke="#c9a878" stroke-width="1"/>
+              <text x="210" y="177" text-anchor="middle" fill="#c9a878" font-size="8" letter-spacing="3" font-family="Arial,sans-serif">COFFEE HOUSE</text>
+            </svg>
+          </div>
+          <div class="portfolio-card-body">
+            <span class="portfolio-type">Direção de arte</span>
+            <h3>NOIR — Café &amp; lifestyle</h3>
+            <p>Estética editorial sofisticada, paleta quente e composição pensada para valorizar a marca.</p>
+            <div class="portfolio-card-footer"><span class="portfolio-concept">Conceito autoral</span><a class="portfolio-cta" target="_blank" rel="noopener noreferrer" href="https://wa.me/5542998058786?text=Olá!%20Quero%20conversar%20sobre%20direção%20de%20arte%20inspirada%20no%20conceito%20NOIR.">Criar algo assim ↗</a></div>
+          </div>
+        </article>
+        <article class="portfolio-card" data-portfolio-category="campanha">
+          <div class="portfolio-art" style="background:radial-gradient(ellipse at 50% 42%,#6c326d 0%,#241b45 48%,#080b16 100%)">
+            <span class="portfolio-label">ESTUDO 03 · ARTE DIGITAL</span>
+            <svg viewBox="0 0 420 230" role="img" aria-label="Conceito de campanha visual AURA">
+              <defs><linearGradient id="aura" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0abfc"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#38bdf8"/></linearGradient><filter id="auraGlow"><feGaussianBlur stdDeviation="8"/></filter></defs>
+              <ellipse cx="210" cy="110" rx="90" ry="54" fill="none" stroke="#c4b5fd" stroke-opacity=".5" stroke-width="12" filter="url(#auraGlow)"/>
+              <ellipse cx="210" cy="110" rx="90" ry="54" fill="none" stroke="url(#aura)" stroke-width="2.5" transform="rotate(-22 210 110)"/>
+              <ellipse cx="210" cy="110" rx="64" ry="88" fill="none" stroke="#f0abfc" stroke-opacity=".75" stroke-width="1.5" transform="rotate(42 210 110)"/>
+              <circle cx="210" cy="110" r="27" fill="url(#aura)" opacity=".9"/>
+              <text x="210" y="202" text-anchor="middle" fill="#fff" font-size="27" font-family="Arial,sans-serif" font-weight="800" letter-spacing="10">AURA</text>
+            </svg>
+          </div>
+          <div class="portfolio-card-body">
+            <span class="portfolio-type">Artes digitais</span>
+            <h3>AURA — Campanha visual</h3>
+            <p>Composição vibrante com luz, movimento e contraste para peças digitais de alto impacto.</p>
+            <div class="portfolio-card-footer"><span class="portfolio-concept">Conceito autoral</span><a class="portfolio-cta" target="_blank" rel="noopener noreferrer" href="https://wa.me/5542998058786?text=Olá!%20Quero%20conversar%20sobre%20artes%20digitais%20inspiradas%20no%20conceito%20AURA.">Criar algo assim ↗</a></div>
+          </div>
+        </article>
+      </div>
+      <p class="portfolio-note">Os três trabalhos desta galeria são estudos conceituais criados para apresentar estilos e possibilidades visuais da Ekyak; não representam projetos de clientes.</p>
+    </section>
 
     <!-- === SEÇÃO ANTES E DEPOIS - LETRAS GRANDES E ANIMAÇÃO DE ENTRADA === -->
     <section class="secao-transformacao" id="transformacao">
@@ -1623,6 +1735,17 @@
   </div>
 
   <script>
+
+    // Filtros do portfólio de estudos visuais
+    (() => {
+      const buttons = document.querySelectorAll('[data-portfolio-filter]');
+      const cards = document.querySelectorAll('.portfolio-card');
+      buttons.forEach(button => button.addEventListener('click', () => {
+        const filter = button.dataset.portfolioFilter;
+        buttons.forEach(item => { const active = item === button; item.classList.toggle('ativo', active); item.setAttribute('aria-pressed', String(active)); });
+        cards.forEach(card => { card.hidden = filter !== 'todos' && card.dataset.portfolioCategory !== filter; });
+      }));
+    })();
     const produtosData = {
       1: {
         titulo: "Logomarca Moderna e Minimalista",
