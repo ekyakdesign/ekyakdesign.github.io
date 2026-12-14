@@ -1937,6 +1937,7 @@
   </script>
 
 
+  <script>
     // Menu compacto acessível para telas menores
     (() => {
       const toggle = document.querySelector('.menu-toggle');
@@ -1958,6 +1959,7 @@
       nav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
       document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
     })();
+  </script>
 
 </body>
 </html>
