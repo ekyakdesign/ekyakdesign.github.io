@@ -1,21 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#101d38"/>
+      <stop offset="0" stop-color="#101b32"/>
+      <stop offset=".55" stop-color="#070d19"/>
       <stop offset="1" stop-color="#02050b"/>
     </linearGradient>
-    <linearGradient id="blue" x1="0" y1="0" x2="0.9" y2="1">
-      <stop offset="0" stop-color="#67e8f9"/>
-      <stop offset=".5" stop-color="#38bdf8"/>
-      <stop offset="1" stop-color="#2563eb"/>
+    <linearGradient id="blue" x1="0" y1="0" x2=".9" y2="1">
+      <stop offset="0" stop-color="#a5f3fc"/>
+      <stop offset=".22" stop-color="#38d5f8"/>
+      <stop offset=".58" stop-color="#268cff"/>
+      <stop offset="1" stop-color="#1746c8"/>
     </linearGradient>
-    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="2.5" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d7fbff" stop-opacity=".9"/>
+      <stop offset=".5" stop-color="#38bdf8" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#1d4ed8" stop-opacity=".8"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-40%" width="200%" height="190%">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
   </defs>
-  <rect x="5" y="5" width="118" height="118" rx="25" fill="url(#bg)" stroke="#2563eb" stroke-width="3"/>
-  <text x="64" y="98" text-anchor="middle"
-        font-family="Arial, Helvetica, sans-serif" font-size="91"
-        font-weight="900" fill="url(#blue)" filter="url(#glow)">E</text>
+  <rect x="5" y="5" width="118" height="118" rx="24" fill="url(#bg)" stroke="url(#edge)" stroke-width="2.5"/>
+  <path d="M20 23 Q64 5 108 23" fill="none" stroke="#38bdf8" stroke-opacity=".22" stroke-width="1"/>
+  <text x="64" y="101" text-anchor="middle"
+        font-family="Didot, 'Bodoni 72', 'Times New Roman', Georgia, serif"
+        font-size="101" font-weight="bold" fill="url(#blue)"
+        stroke="#8be9ff" stroke-opacity=".28" stroke-width=".7"
+        paint-order="stroke fill" filter="url(#glow)">E</text>
 </svg>
