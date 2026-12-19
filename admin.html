@@ -248,15 +248,15 @@ const {data:{session}}=await db.auth.getSession();if(session?.user){try{currentU
  window.addEventListener('resize',resize,{passive:true});
  window.addEventListener('pagehide',()=>{cancelAnimationFrame(raf);ro.disconnect();host.removeEventListener('pointermove',move);},{once:true});
 })();;
-</script></body></html><script>
+</script>
+<script>
 (function(){
   const canvas = document.getElementById('foilBg');
   if (!canvas) return;
   const gl = canvas.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: true });
   if (!gl) return;
 
-  const VERT = `
-precision highp float;
+  const VERT = `precision highp float;
 attribute vec2 a_seed;
 attribute vec4 a_rnd;
 uniform vec2 uRes;
@@ -284,8 +284,7 @@ void main(){
   gl_Position = vec4(p / vec2(ar, 1.0), 0.0, 1.0);
 }`;
 
-  const FRAG = `
-precision mediump float;
+  const FRAG = `precision mediump float;
 uniform vec3 uBase, uAccent, uHigh;
 varying float v_spec;
 void main(){
@@ -301,10 +300,7 @@ void main(){
     const sh = gl.createShader(type);
     gl.shaderSource(sh, src);
     gl.compileShader(sh);
-    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
-      console.error(gl.getShaderInfoLog(sh));
-      return null;
-    }
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) return null;
     return sh;
   }
 
@@ -335,35 +331,30 @@ void main(){
     const seed = new Float32Array(count * 2);
     const rndArr = new Float32Array(count * 4);
     let k = 0;
-    for (let gy = 0; gy < rows; gy++) {
-      for (let gx = 0; gx < cols; gx++) {
-        seed[k*2] = (gx + rnd()) / cols;
-        seed[k*2+1] = (gy + rnd()) / rows;
-        rndArr[k*4] = rnd(); rndArr[k*4+1] = rnd(); rndArr[k*4+2] = rnd(); rndArr[k*4+3] = rnd();
-        k++;
-      }
+    for (let gy = 0; gy < rows; gy++) for (let gx = 0; gx < cols; gx++) {
+      seed[k*2] = (gx + rnd()) / cols;
+      seed[k*2+1] = (gy + rnd()) / rows;
+      rndArr[k*4] = rnd(); rndArr[k*4+1] = rnd(); rndArr[k*4+2] = rnd(); rndArr[k*4+3] = rnd();
+      k++;
     }
     return { seed, rnd: rndArr, count };
   }
 
+  const f = flakes(9800);
   const bSeed = gl.createBuffer();
   const bRnd = gl.createBuffer();
-  const density = 9800;
-  const f = flakes(density);
   gl.bindBuffer(gl.ARRAY_BUFFER, bSeed);
   gl.bufferData(gl.ARRAY_BUFFER, f.seed, gl.STATIC_DRAW);
   gl.bindBuffer(gl.ARRAY_BUFFER, bRnd);
   gl.bufferData(gl.ARRAY_BUFFER, f.rnd, gl.STATIC_DRAW);
-  const count = f.count;
 
   let last = performance.now(), clock = 0;
-  const ptr = { x: 0.5, y: 0.5, on: 0 };
+  const ptr = { x: 0.5, y: 0.5, active: false };
 
   function render(now) {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     clock = (clock + dt * 0.6) % 3600;
-    ptr.on += ((ptr.active ? 1 : 0) - ptr.on) * (1 - Math.exp(-5 * dt));
 
     const dpr = Math.min(devicePixelRatio || 1, 2);
     const bw = Math.round(innerWidth * dpr);
@@ -372,8 +363,6 @@ void main(){
       canvas.width = bw; canvas.height = bh;
     }
     gl.viewport(0, 0, bw, bh);
-    const ar = bw / Math.max(bh, 1);
-    const shortEdge = Math.min(bw, bh);
 
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
@@ -385,28 +374,28 @@ void main(){
     gl.bindBuffer(gl.ARRAY_BUFFER, bRnd);
     gl.vertexAttribPointer(aRnd, 4, gl.FLOAT, false, 0, 0);
 
-    const hv = Math.min(1, ptr.on);
+    const ar = bw / Math.max(bh, 1);
+    const shortEdge = Math.min(bw, bh);
+    const hv = ptr.active ? 1 : 0;
     const dx = 0.62 * ar * Math.cos(clock * 0.30);
     const dy = 0.40 * Math.sin(clock * 0.23);
     const mx = (ptr.x - 0.5) * 2.05 * ar;
     const my = (1 - ptr.y - 0.5) * 2.05;
-    const lx = dx + (mx - dx) * hv;
-    const ly = dy + (my - dy) * hv;
 
     gl.uniform2f(u('uRes'), bw, bh);
     gl.uniform1f(u('uTime'), clock);
-    gl.uniform1f(u('uPx'), Math.max(1, (shortEdge / 1080) * 5.0 * 0.5));
+    gl.uniform1f(u('uPx'), Math.max(1, (shortEdge / 1080) * 5 * 0.5));
     gl.uniform1f(u('uTumble'), 3.0);
     gl.uniform1f(u('uTilt'), 2.55);
-    gl.uniform1f(u('uSharp'), 55 * 0.24);
+    gl.uniform1f(u('uSharp'), 13.2);
     gl.uniform1f(u('uDrift'), 3.0);
     gl.uniform1f(u('uSpread'), 2.0);
-    gl.uniform2f(u('uLight'), lx, ly);
+    gl.uniform2f(u('uLight'), dx + (mx - dx) * hv, dy + (my - dy) * hv);
     gl.uniform3f(u('uBase'), 0.165, 0.173, 0.22);
-    gl.uniform3f(u('uAccent'), 0.0, 0.165, 1.0); // #002AFF
+    gl.uniform3f(u('uAccent'), 0.0, 0.165, 1.0);
     gl.uniform3f(u('uHigh'), 0.7, 0.85, 1.0);
 
-    gl.drawArrays(gl.POINTS, 0, count);
+    gl.drawArrays(gl.POINTS, 0, f.count);
     requestAnimationFrame(render);
   }
 
@@ -419,4 +408,5 @@ void main(){
   requestAnimationFrame(render);
 })();
 </script>
-
+</body>
+</html>
