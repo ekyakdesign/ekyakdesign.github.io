@@ -650,13 +650,29 @@
     }
     function enviarQuestionario(e) {
       e.preventDefault();
-      const nome = document.getElementById('nome').value;
+      const nome = document.getElementById('nome').value.trim();
       const tipo = document.getElementById('tipo').value;
       const paginas = document.getElementById('paginas').value;
       const estilo = document.getElementById('estilo').value;
-      const detalhes = document.getElementById('detalhes').value || 'Não informado';
+      const detalhes = document.getElementById('detalhes').value.trim() || 'Não informado';
 
-      // Salva no Supabase (tabela inquiries) para aparecer no painel admin
+      if (!nome || !tipo || !paginas || !estilo) {
+        alert('Por favor, preencha todos os campos obrigatórios.');
+        return;
+      }
+
+      // Abre WhatsApp imediatamente
+      const msg = encodeURIComponent(
+        `Olá! Quero um site personalizado com a Ekyak.\n\n` +
+        `Nome: ${nome}\n` +
+        `Tipo de site: ${tipo}\n` +
+        `Páginas: ${paginas}\n` +
+        `Estilo: ${estilo}\n` +
+        `Detalhes: ${detalhes}`
+      );
+      window.open(`https://wa.me/5542998349228?text=${msg}`, '_blank');
+
+      // Salva no Supabase em segundo plano
       (async () => {
         try {
           const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
@@ -675,14 +691,6 @@
         }
       })();
 
-      const msg = `Olá! Quero um site personalizado com a Ekyak.%0A%0A` +
-                  `Nome: ${encodeURIComponent(nome)}%0A` +
-                  `Tipo de site: ${encodeURIComponent(tipo)}%0A` +
-                  `Páginas: ${encodeURIComponent(paginas)}%0A` +
-                  `Estilo: ${encodeURIComponent(estilo)}%0A` +
-                  `Detalhes: ${encodeURIComponent(detalhes)}`;
-
-      window.open(`https://wa.me/5542998349228?text=${msg}`, '_blank');
       fecharQuestionario();
     }
 
