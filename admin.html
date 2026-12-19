@@ -51,6 +51,12 @@ table tbody tr:hover{background:rgba(58,123,190,.09)}
 @media(max-width:900px){aside{scrollbar-width:thin}aside::-webkit-scrollbar{height:4px}aside::-webkit-scrollbar-thumb{background:#294568;border-radius:8px}}
 @media(hover:none){.panel:hover,.stat:hover{transform:none;box-shadow:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* Ribbon Glow adapted for the Ekyak Control main workspace */
+.main{position:relative;isolation:isolate}
+.ribbon-glow{position:absolute;inset:0;width:100%;height:100%;min-height:100%;z-index:-1;pointer-events:none;opacity:.76;mix-blend-mode:screen}
+.main>section{position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){.ribbon-glow{display:none}}
 </style></head>
 <body>
 <section id="loginView" class="login-wrap"><div class="login">
@@ -72,7 +78,7 @@ table tbody tr:hover{background:rgba(58,123,190,.09)}
 <button class="navbtn" data-page="notifications"><b>♢</b> Notificações</button>
 <button class="navbtn" data-page="reports"><b>▤</b> Relatórios</button>
 <div class="navlabel">SISTEMA</div><button class="navbtn" data-page="settings"><b>⚙</b> Configurações</button>
-</aside><main class="main">
+</aside><main class="main"><canvas id="ribbonGlowCanvas" class="ribbon-glow" aria-hidden="true"></canvas>
 <section id="page-overview">
 <div class="pagehead"><div><p class="eyebrow">Resumo da operação</p><h1>Visão geral</h1><p class="muted">Acompanhe os clientes e a atividade da plataforma.</p></div><button class="primary" data-goto="organizations">+ Novo cliente</button></div>
 <div class="grid"><div class="stat"><small>Clientes cadastrados</small><strong id="statOrgs">—</strong><em>Organizações na plataforma</em></div><div class="stat"><small>Sites publicados</small><strong id="statPublished">—</strong><em>Status publicado</em></div><div class="stat"><small>Solicitações recebidas</small><strong id="statInquiries">—</strong><em>Total registrado</em></div><div class="stat"><small>Em aberto</small><strong id="statOpen">—</strong><em>Precisam de acompanhamento</em></div></div>
@@ -179,4 +185,58 @@ document.addEventListener('click',async e=>{const task=e.target.closest('[data-t
 
 db.auth.onAuthStateChange(async(_event,session)=>{if(session?.user&&!currentUser){try{currentUser=session.user;await checkAdmin(currentUser);showApp();await loadData()}catch(e){await db.auth.signOut();showLogin(e.message)}}});
 const {data:{session}}=await db.auth.getSession();if(session?.user){try{currentUser=session.user;await checkAdmin(currentUser);showApp();await loadData()}catch(e){await db.auth.signOut();showLogin(e.message)}}
+
+/* Ribbon Glow canvas renderer — no React dependency */
+(()=>{
+ const canvas=document.getElementById('ribbonGlowCanvas');
+ const host=canvas&&canvas.parentElement;
+ if(!canvas||!host||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const ctx=canvas.getContext('2d',{alpha:true});
+ if(!ctx)return;
+ let w=0,h=0,dpr=1,raf=0,last=0,time=0,mx=.68,my=.42,tx=.68,ty=.42;
+ const resize=()=>{
+  const r=host.getBoundingClientRect();w=Math.max(1,r.width);h=Math.max(1,r.height);
+  dpr=Math.min(window.devicePixelRatio||1,1.5);
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+  canvas.style.width=w+'px';canvas.style.height=h+'px';
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+ };
+ const pointer=e=>{const r=host.getBoundingClientRect();tx=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));ty=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));};
+ host.addEventListener('pointermove',pointer,{passive:true});
+ const ro=new ResizeObserver(resize);ro.observe(host);resize();
+ const draw=now=>{
+  raf=requestAnimationFrame(draw);
+  const dt=Math.min(.05,(now-last)/1000||0);last=now;time+=dt;
+  mx+=(tx-mx)*Math.min(1,dt*2.5);my+=(ty-my)*Math.min(1,dt*2.5);
+  ctx.clearRect(0,0,w,h);
+  const scale=Math.min(w,h),cx=w*(.50+(mx-.5)*.10),cy=h*(.48+(my-.5)*.08);
+  ctx.save();ctx.globalCompositeOperation='screen';
+  for(let layer=0;layer<12;layer++){
+   const phase=time*.22+layer*.19;
+   const spread=(layer-5.5)*scale*.018;
+   const startX=-w*.12,startY=h*(.28+layer*.018);
+   const endX=w*1.12,endY=h*(.68+layer*.012);
+   const drift=Math.sin(phase*.7)*scale*.055;
+   const cp1x=w*.28+drift+(cx-w*.5)*.10;
+   const cp1y=cy+spread+Math.sin(phase)*scale*.16;
+   const cp2x=w*.68-drift;
+   const cp2y=cy-spread+Math.cos(phase*.8)*scale*.19;
+   const grad=ctx.createLinearGradient(startX,startY,endX,endY);
+   grad.addColorStop(0,'rgba(35,115,255,0)');
+   grad.addColorStop(.32,'rgba(45,145,255,.15)');
+   grad.addColorStop(.56,'rgba(52,220,245,.34)');
+   grad.addColorStop(.78,'rgba(112,91,255,.22)');
+   grad.addColorStop(1,'rgba(45,115,255,0)');
+   ctx.beginPath();ctx.moveTo(startX,startY);
+   ctx.bezierCurveTo(cp1x,cp1y,cp2x,cp2y,endX,endY);
+   ctx.strokeStyle=grad;ctx.lineWidth=1.2+(layer%4)*.55;
+   ctx.shadowColor=layer%2?'#3b8fff':'#42d9ef';
+   ctx.shadowBlur=13+(layer%3)*5;ctx.stroke();
+  }
+  ctx.restore();
+ };
+ raf=requestAnimationFrame(draw);
+ window.addEventListener('resize',resize,{passive:true});
+ window.addEventListener('pagehide',()=>{cancelAnimationFrame(raf);ro.disconnect();host.removeEventListener('pointermove',pointer);},{once:true});
+})();
 </script></body></html>
