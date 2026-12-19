@@ -488,6 +488,7 @@
   </div>
 
   <footer class="reveal">
+    <p style="margin-top:20px;font-size:0.75rem;opacity:0.5"><a href="admin.html" style="color:#8fa2bd">Área administrativa</a></p>
     <div>© 2026 Ekyak. Todos os direitos reservados.</div>
     <div style="margin-top: 8px;">Sites personalizados com design exclusivo.</div>
     <div style="margin-top: 14px; font-size: 0.85rem; color: #64748b;">
@@ -654,6 +655,25 @@
       const paginas = document.getElementById('paginas').value;
       const estilo = document.getElementById('estilo').value;
       const detalhes = document.getElementById('detalhes').value || 'Não informado';
+
+      // Salva no Supabase (tabela inquiries) para aparecer no painel admin
+      (async () => {
+        try {
+          const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+          const db = createClient(
+            'https://pwbhkcutedgkvyyrhdgr.supabase.co',
+            'sb_publishable_lYbnT8KSpsNMfI8-LI7iOQ_YoPLVRCg'
+          );
+          await db.from('inquiries').insert({
+            customer_name: nome,
+            contact: 'WhatsApp',
+            message: `Tipo: ${tipo}\nPáginas: ${paginas}\nEstilo: ${estilo}\nDetalhes: ${detalhes}`,
+            status: 'open'
+          });
+        } catch (err) {
+          console.warn('Não foi possível salvar no painel:', err);
+        }
+      })();
 
       const msg = `Olá! Quero um site personalizado com a Ekyak.%0A%0A` +
                   `Nome: ${encodeURIComponent(nome)}%0A` +
