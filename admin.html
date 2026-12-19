@@ -54,8 +54,8 @@ table tbody tr:hover{background:rgba(58,123,190,.09)}
 
 /* Ribbon Glow adapted for the Ekyak Control main workspace */
 .main{position:relative;isolation:isolate}
-.ribbon-glow{position:absolute;inset:0;width:100%;height:100%;min-height:100%;z-index:-1;pointer-events:none;opacity:.76;mix-blend-mode:screen}
-.main>section{position:relative;z-index:1}
+.ribbon-glow{position:absolute;inset:0;width:100%;height:100%;min-height:100%;z-index:0;display:block;pointer-events:none;opacity:1;mix-blend-mode:screen}
+.main>section{position:relative;z-index:1}.main{background:transparent}
 @media(prefers-reduced-motion:reduce){.ribbon-glow{display:none}}
 </style></head>
 <body>
@@ -223,15 +223,15 @@ const {data:{session}}=await db.auth.getSession();if(session?.user){try{currentU
    const cp2y=cy-spread+Math.cos(phase*.8)*scale*.19;
    const grad=ctx.createLinearGradient(startX,startY,endX,endY);
    grad.addColorStop(0,'rgba(35,115,255,0)');
-   grad.addColorStop(.32,'rgba(45,145,255,.15)');
-   grad.addColorStop(.56,'rgba(52,220,245,.34)');
-   grad.addColorStop(.78,'rgba(112,91,255,.22)');
+   grad.addColorStop(.24,'rgba(45,145,255,.28)');
+   grad.addColorStop(.56,'rgba(52,220,245,.62)');
+   grad.addColorStop(.78,'rgba(112,91,255,.4)');
    grad.addColorStop(1,'rgba(45,115,255,0)');
    ctx.beginPath();ctx.moveTo(startX,startY);
    ctx.bezierCurveTo(cp1x,cp1y,cp2x,cp2y,endX,endY);
-   ctx.strokeStyle=grad;ctx.lineWidth=1.2+(layer%4)*.55;
+   ctx.strokeStyle=grad;ctx.lineWidth=1.8+(layer%4)*.8;
    ctx.shadowColor=layer%2?'#3b8fff':'#42d9ef';
-   ctx.shadowBlur=13+(layer%3)*5;ctx.stroke();
+   ctx.shadowBlur=20+(layer%3)*8;ctx.stroke();
   }
   ctx.restore();
  };
