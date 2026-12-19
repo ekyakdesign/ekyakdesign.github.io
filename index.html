@@ -680,12 +680,14 @@
             'https://pwbhkcutedgkvyyrhdgr.supabase.co',
             'sb_publishable_lYbnT8KSpsNMfI8-LI7iOQ_YoPLVRCg'
           );
-          await db.from('inquiries').insert({
+          const { error } = await db.from('inquiries').insert({
             customer_name: nome,
             contact: 'WhatsApp',
-            message: `Tipo: ${tipo}\nPáginas: ${paginas}\nEstilo: ${estilo}\nDetalhes: ${detalhes}`,
-            status: 'open'
+            message: `Tipo: ${tipo} | Páginas: ${paginas} | Estilo: ${estilo} | ${detalhes}`,
+            status: 'new',
+            organization_id: null
           });
+          if (error) console.warn('Supabase:', error.message);
         } catch (err) {
           console.warn('Não foi possível salvar no painel:', err);
         }
