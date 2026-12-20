@@ -355,7 +355,17 @@
       .section-title h2 { font-size: 2.1rem; }
       .services-grid { grid-template-columns: 1fr; max-width: 100%; }
     }
-  </style>
+  
+/* 3D Tilt Effect */
+.service-card {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  transition: transform 0.15s ease-out, box-shadow 0.3s ease;
+}
+.service-card.tilt-active {
+  transition: none;
+}
+</style>
 </head>
 <body>
   <header>
@@ -1117,4 +1127,26 @@ void main(){
       initFoilDrift('foilCanvasBanner');
     })();
   </script>
+
+<script>
+document.querySelectorAll('.service-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    const rotateX = (y - centerY) / 12;
+    const rotateY = (centerX - x) / 12;
+    card.classList.add('tilt-active');
+    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
+    card.style.boxShadow = `${(centerX - x) / 8}px ${(centerY - y) / 8}px 30px rgba(0,180,255,0.15)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.classList.remove('tilt-active');
+    card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
+    card.style.boxShadow = '';
+  });
+});
+</script>
 </body>
