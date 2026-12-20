@@ -422,6 +422,11 @@
 .testimonial-card{transition:all .3s ease}
 .testimonial-card:hover{border-color:#c5a15d!important;box-shadow:0 0 25px rgba(197,161,93,.4);transform:scale(1.03)}
 </style>
+
+<style>
+.portfolio-card{transition:all .4s ease;transform-style:preserve-3d}
+.portfolio-card:hover{transform:translateY(-8px) rotateY(3deg);box-shadow:0 20px 40px rgba(0,0,0,.4),0 0 30px rgba(197,161,93,.25);border-color:rgba(197,161,93,.6)!important}
+</style>
 </head>
 <body>
   <header>
@@ -630,7 +635,7 @@
     <h2 style="text-align:center;font:600 32px 'Space Grotesk',sans-serif;margin-bottom:10px">Projetos em destaque</h2>
     <p style="text-align:center;color:#8fa2bd;margin-bottom:40px">Sites exclusivos criados para negócios reais</p>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
-      <div style="background:#0f1a2e;border:1px solid rgba(197,161,93,.2);border-radius:16px;overflow:hidden">
+      <div class="portfolio-card" style="background:#0f1a2e;border:1px solid rgba(197,161,93,.2);border-radius:16px;overflow:hidden">
         <div style="height:150px;background:url(portfolio/barbearia.jpg) center/cover"></div>
         <div style="padding:18px">
           <span style="font-size:11px;letter-spacing:1px;color:#c5a15d;font-weight:700">BARBEARIA</span>
@@ -638,7 +643,7 @@
           <p style="color:#8fa2bd;font-size:.85rem">Site institucional com agendamento</p>
         </div>
       </div>
-      <div style="background:#0f1a2e;border:1px solid rgba(197,161,93,.2);border-radius:16px;overflow:hidden">
+      <div class="portfolio-card" style="background:#0f1a2e;border:1px solid rgba(197,161,93,.2);border-radius:16px;overflow:hidden">
         <div style="height:150px;background:url(portfolio/clinica.jpg) center/cover"></div>
         <div style="padding:18px">
           <span style="font-size:11px;letter-spacing:1px;color:#c5a15d;font-weight:700">CLÍNICA</span>
@@ -646,7 +651,7 @@
           <p style="color:#8fa2bd;font-size:.85rem">Landing page com resultados</p>
         </div>
       </div>
-      <div style="background:#0f1a2e;border:1px solid rgba(197,161,93,.2);border-radius:16px;overflow:hidden">
+      <div class="portfolio-card" style="background:#0f1a2e;border:1px solid rgba(197,161,93,.2);border-radius:16px;overflow:hidden">
         <div style="height:150px;background:url(portfolio/loja.jpg) center/cover"></div>
         <div style="padding:18px">
           <span style="font-size:11px;letter-spacing:1px;color:#c5a15d;font-weight:700">LOJA</span>
