@@ -103,8 +103,8 @@ table tbody tr:hover{background:rgba(58,123,190,.09)}
 </main></div></div><div id="toast" class="toast hidden"></div>
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-const SUPABASE_URL='https://pwbhkcutedgkvyyrhdgr.supabase.co';
-const SUPABASE_KEY='sb_publishable_lYbnT8KSpsNMfI8-LI7iOQ_YoPLVRCg';
+const SUPABASE_URL='https://xcfrvvbcditraixeraxp.supabase.co';
+const SUPABASE_KEY='sb_publishable_oVOgHTDOIjNDHq5Nsvjt3Q_XJJmLi7s';
 const db=createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);const togglePassword=$("togglePassword");togglePassword.addEventListener("click",()=>{const visible=$("password").type==="password";$("password").type=visible?"text":"password";togglePassword.setAttribute("aria-label",visible?"Ocultar senha":"Mostrar senha");togglePassword.setAttribute("aria-pressed",String(visible));$("eyeIcon").innerHTML=visible?'<path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a16 16 0 0 1-3.1 3.8"/><path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10 10 0 0 0 4-.8"/>':'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>'});
 let orgs=[], inquiries=[], services=[], projects=[], tasks=[], finances=[], contacts=[], notifications=[], currentUser=null;
