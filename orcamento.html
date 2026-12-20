@@ -9,32 +9,39 @@
 :root{--bg:#080d18;--card:#101827;--border:#233149;--text:#edf4ff;--muted:#8fa2bd;--blue:#3988ff}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
-.header{padding:20px 40px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
-.brand{font:700 22px 'Space Grotesk';letter-spacing:-1px;text-decoration:none;color:var(--text)}.brand span{color:#55baff}
-.container{max-width:560px;margin:0 auto;padding:60px 20px}
-.eyebrow{color:#6cbcff;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:700;margin-bottom:12px}
-h1{font:600 36px 'Space Grotesk';margin-bottom:12px}
-.subtitle{color:var(--muted);margin-bottom:32px;line-height:1.6}
-.form{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:32px}
-.field{margin-bottom:20px}
-.field label{display:block;font-size:14px;font-weight:600;margin-bottom:8px}
+.header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.brand{font:700 20px 'Space Grotesk';letter-spacing:-1px;text-decoration:none;color:var(--text)}.brand span{color:#55baff}
+.back{color:var(--muted);text-decoration:none;font-size:14px}
+.container{max-width:560px;margin:0 auto;padding:40px 16px}
+.eyebrow{color:#6cbcff;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:700;margin-bottom:10px}
+h1{font:600 28px 'Space Grotesk';margin-bottom:10px;line-height:1.2}
+.subtitle{color:var(--muted);margin-bottom:24px;line-height:1.6;font-size:15px}
+.form{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:24px 20px}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
 .field label span{color:#ff687d}
-.field input,.field select,.field textarea{width:100%;background:#0a1220;border:1px solid #2a3a55;color:var(--text);border-radius:12px;padding:14px;font:inherit;outline:none;transition:border .2s}
+.field input,.field select,.field textarea{width:100%;background:#0a1220;border:1px solid #2a3a55;color:var(--text);border-radius:12px;padding:14px;font:inherit;font-size:16px;outline:none;transition:border .2s}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue)}
-.field textarea{min-height:90px;resize:vertical}
+.field textarea{min-height:80px;resize:vertical}
 .note{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5}
 .btn{background:linear-gradient(110deg,#2478ed,#39b9e9);color:white;border:0;padding:16px;border-radius:14px;font-weight:700;font-size:16px;cursor:pointer;width:100%;margin-top:8px;transition:filter .2s}
 .btn:hover{filter:brightness(1.1);box-shadow:0 0 30px rgba(57,185,233,.5)}
-.footer-note{text-align:center;color:var(--muted);font-size:13px;margin-top:16px}
-.success{display:none;text-align:center;padding:40px}
+.footer-note{text-align:center;color:var(--muted);font-size:13px;margin-top:14px}
+.success{display:none;text-align:center;padding:40px 20px}
 .success h2{color:#42d69a;margin-bottom:10px}
-@media(max-width:600px){.header{padding:15px 20px}h1{font-size:28px}}
+@media(min-width:600px){
+  .header{padding:20px 40px}
+  .brand{font-size:22px}
+  .container{padding:60px 20px}
+  h1{font-size:36px}
+  .form{padding:32px}
+}
 </style>
 </head>
 <body>
 <header class="header">
   <a href="index.html" class="brand">ekyak<span>.</span></a>
-  <a href="index.html" style="color:var(--muted);text-decoration:none;font-size:14px">← Voltar</a>
+  <a href="index.html" class="back">← Voltar</a>
 </header>
 <div class="container">
   <p class="eyebrow">SEU PROJETO COMEÇA AQUI</p>
