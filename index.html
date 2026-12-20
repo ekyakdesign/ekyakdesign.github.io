@@ -366,6 +366,25 @@
 .service-card.tilt-active, .step.tilt-active {
   transition: none;
 }
+
+.pricing-section{padding:80px 20px}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1000px;margin:0 auto}
+.price-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:20px;padding:28px;position:relative;transition:transform .3s,box-shadow .3s}
+.price-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.price-card.featured{background:linear-gradient(160deg,#0e1a2e,#152238);border-color:#3988ff;transform:scale(1.03)}
+.price-card.featured:hover{transform:scale(1.05) translateY(-6px)}
+.badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#3988ff,#56d8ef);color:white;font-size:11px;font-weight:700;padding:4px 14px;border-radius:20px}
+.price-card h3{font-size:1.3rem;margin-bottom:8px}
+.price-label{font-size:11px;color:var(--text-muted);letter-spacing:1px;margin-bottom:4px}
+.price{font:700 36px 'Space Grotesk';margin-bottom:12px}
+.price-desc{color:var(--text-muted);font-size:0.9rem;margin-bottom:16px;line-height:1.5}
+.price-card ul{list-style:none;padding:0;margin-bottom:20px}
+.price-card li{padding:6px 0;font-size:0.9rem;color:#c5d4e8}
+.price-btn{display:block;text-align:center;background:#1b2a40;color:white;padding:12px;border-radius:12px;text-decoration:none;font-weight:600;transition:background .2s}
+.price-btn:hover{background:#243652}
+.featured-btn{background:linear-gradient(110deg,#2478ed,#39b9e9)}
+.featured-btn:hover{filter:brightness(1.1)}
+@media(max-width:800px){.pricing-grid{grid-template-columns:1fr}.price-card.featured{transform:none}}
 </style>
 </head>
 <body>
@@ -375,6 +394,7 @@
       <span class="logo-sub">Sites Personalizados</span>
     </a>
     <nav class="nav-menu">
+      <a href="#planos">Planos</a>
       <a href="#servicos">Serviços</a>
       <a href="#processo">Processo</a>
       <a href="orcamento.html">Orçamento</a>
@@ -500,7 +520,59 @@
     </section>
   </div>
 
-  <footer class="reveal">
+  
+<section class="pricing-section" id="planos">
+  <div class="container">
+    <p class="eyebrow" style="text-align:center">PLANOS</p>
+    <h2 style="text-align:center;font:600 32px 'Space Grotesk';margin-bottom:10px">Escolha o formato. A gente monta a proposta.</h2>
+    <p style="text-align:center;color:var(--text-muted);margin-bottom:40px">Os valores são a partir de. A proposta define investimento, prazo e entregas.</p>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <h3>Landing Page</h3>
+        <p class="price-label">A PARTIR DE</p>
+        <p class="price">R$ 800</p>
+        <p class="price-desc">Uma página só, focada em fazer o cliente entrar em contato.</p>
+        <ul>
+          <li>✓ Serviços e diferenciais</li>
+          <li>✓ WhatsApp a um toque</li>
+          <li>✓ Pensada para o celular</li>
+          <li>✓ Design exclusivo</li>
+        </ul>
+        <a href="orcamento.html" class="price-btn">Quero uma landing page →</a>
+      </div>
+      <div class="price-card featured">
+        <span class="badge">Mais completo</span>
+        <h3>Site Institucional</h3>
+        <p class="price-label">A PARTIR DE</p>
+        <p class="price">R$ 1.500</p>
+        <p class="price-desc">Para empresas com vários serviços ou equipe maior.</p>
+        <ul>
+          <li>✓ Uma página para cada serviço</li>
+          <li>✓ Página sobre a empresa</li>
+          <li>✓ Localização e contato</li>
+          <li>✓ WhatsApp em todas as páginas</li>
+          <li>✓ Otimizado para o Google</li>
+        </ul>
+        <a href="orcamento.html" class="price-btn featured-btn">Quero um site institucional →</a>
+      </div>
+      <div class="price-card">
+        <h3>Loja Virtual</h3>
+        <p class="price-label">A PARTIR DE</p>
+        <p class="price">R$ 2.500</p>
+        <p class="price-desc">Para vender seus produtos pela internet.</p>
+        <ul>
+          <li>✓ Categorias e produtos</li>
+          <li>✓ Pensada para comprar pelo celular</li>
+          <li>✓ Contato pelo WhatsApp</li>
+          <li>✓ Organização profissional</li>
+        </ul>
+        <a href="orcamento.html" class="price-btn">Quero uma loja virtual →</a>
+      </div>
+    </div>
+    <p style="text-align:center;color:var(--text-muted);font-size:0.85rem;margin-top:30px">Domínio, hospedagem e manutenção aparecem discriminados na proposta.</p>
+  </div>
+</section>
+<footer class="reveal">
     <p style="margin-top:20px;font-size:0.75rem;opacity:0.5"><a href="admin.html" style="color:#8fa2bd">Área administrativa</a></p>
     <div>© 2026 Ekyak. Todos os direitos reservados.</div>
     <div style="margin-top: 8px;">Sites personalizados com design exclusivo.</div>
