@@ -372,7 +372,7 @@
 .price-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:20px;padding:28px;position:relative;transition:transform .3s,box-shadow .3s}
 .price-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,.3)}
 .price-card.featured{background:linear-gradient(160deg,#0e1a2e,#152238);border-color:#3988ff;transform:scale(1.03)}
-.price-card.featured:hover{transform:scale(1.05) translateY(-6px)}
+.price-card.featured:hover{ translateY(-6px)}
 .badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#3988ff,#56d8ef);color:white;font-size:11px;font-weight:700;padding:4px 14px;border-radius:20px}
 .price-card h3{font-size:1.3rem;margin-bottom:8px}
 .price-label{font-size:11px;color:var(--text-muted);letter-spacing:1px;margin-bottom:4px}
@@ -417,6 +417,11 @@
 .portfolio-info h3{font-size:1.1rem;margin:6px 0 4px}
 .portfolio-info p{color:var(--text-muted);font-size:.85rem}
 </style>
+
+<style>
+.testimonial-card{transition:all .3s ease}
+.testimonial-card:hover{border-color:#c5a15d!important;box-shadow:0 0 25px rgba(197,161,93,.4);transform:scale(1.03)}
+</style>
 </head>
 <body>
   <header>
@@ -434,7 +439,11 @@
     <a href="https://wa.me/5542998349228?text=Olá!%20Quero%20falar%20com%20a%20Ekyak." class="header-whatsapp" target="_blank">WhatsApp</a>
   </header>
 
-  <section class="hero-section reveal">
+  
+<style>
+@keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.testimonials-track:hover{animation-play-state:paused}
+</style><section class="hero-section reveal">
     <canvas id="heroCanvas" class="hero-canvas-bg"></canvas>
     <div class="hero-blur"></div>
     <div class="hero-content">
@@ -608,62 +617,13 @@
 
 
 <!-- DEPOIMENTOS -->
-<section class="testimonials-section" id="depoimentos">
-  <div class="container">
-    <p class="eyebrow" style="text-align:center">DEPOIMENTOS</p>
-    <h2 style="text-align:center;font:600 32px 'Space Grotesk';margin-bottom:30px">O que nossos clientes dizem</h2>
-    <div class="testimonials-grid">
-      <div class="testimonial-card">
-        <p>"O site ficou exatamente como eu imaginava. Profissional e moderno."</p>
-        <strong>— Carlos, Barbearia</strong>
-      </div>
-      <div class="testimonial-card">
-        <p>"Aumentei meus agendamentos em 40% depois do site novo."</p>
-        <strong>— Ana, Clínica</strong>
-      </div>
-      <div class="testimonial-card">
-        <p>"Entrega rápida e suporte excelente. Recomendo!"</p>
-        <strong>— Pedro, Loja</strong>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <!-- FAQ -->
-<section class="faq-section" id="faq">
-  <div class="container">
-    <p class="eyebrow" style="text-align:center">DÚVIDAS</p>
-    <h2 style="text-align:center;font:600 32px 'Space Grotesk';margin-bottom:30px">Perguntas frequentes</h2>
-    <div class="faq-list">
-      <details class="faq-item">
-        <summary>Quanto tempo leva para ficar pronto?</summary>
-        <p>Landing pages em 5–7 dias. Sites institucionais em 10–15 dias. Lojas virtuais em 15–20 dias.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Vocês fazem a hospedagem?</summary>
-        <p>Sim, oferecemos hospedagem e domínio. Os valores aparecem discriminados na proposta.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Posso atualizar o site depois?</summary>
-        <p>Sim. Você pode solicitar alterações ou aprender a editar conteúdos simples.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Tem garantia?</summary>
-        <p>Sim. Se não ficar satisfeito nos primeiros 7 dias, ajustamos sem custo ou devolvemos o valor.</p>
-      </details>
-    </div>
-  </div>
-</section>
+
 
 <!-- GARANTIA -->
-<section class="guarantee-section">
-  <div class="container" style="text-align:center">
-    <div class="guarantee-box">
-      <h3>🛡️ Garantia de 7 dias</h3>
-      <p>Se o site não atender suas expectativas, ajustamos sem custo ou devolvemos 100% do valor.</p>
-    </div>
-  </div>
-</section>
+
 <section id="portfolio" style="padding:80px 20px">
   <div style="max-width:1000px;margin:0 auto">
     <p style="text-align:center;color:#6cbcff;letter-spacing:2px;font-size:11px;font-weight:700;margin-bottom:10px">PORTFÓLIO</p>
@@ -694,6 +654,153 @@
           <p style="color:#8fa2bd;font-size:.85rem">E-commerce completo</p>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+<style>@keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}</style>
+<style>@keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}</style>
+<style>@keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}</style><section id="depoimentos" style="padding:80px 0;overflow:hidden;background:radial-gradient(ellipse at center,rgba(197,161,93,.08),transparent 60%)">
+  <div style="text-align:center;margin-bottom:40px">
+    <p style="color:#c5a15d;letter-spacing:4px;font-size:12px;font-weight:700">QUEM EXPERIMENTA, RECOMENDA</p>
+    <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px">
+      <span style="font-size:28px;font-weight:700;color:#c5a15d">4,8</span>
+      <span style="color:#c5a15d">★★★★★</span>
+      <span style="color:#888;font-size:12px">AVALIAÇÕES REAIS</span>
+    </div>
+  </div>
+  <div style="display:flex;gap:16px;animation:scroll 40s linear infinite;width:max-content;align-items:center;padding:20px 0">
+    <div class="testimonial-card" style="min-width:300px;background:#0a0a0a;border:1px solid rgba(197,161,93,.3);border-radius:12px;padding:20px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <span style="color:#c5a15d;font-size:12px">★★★★★</span>
+        <span style="color:#666;font-size:10px">HÁ 3 MESES</span>
+      </div>
+      <p style="font-size:.9rem;line-height:1.5;margin-bottom:16px;font-style:italic">"Ótimo atendimento! Corte o cabelo com atenção e cuidado."</p>
+      <div style="display:flex;align-items:center;gap:10px;border-top:1px solid #222;padding-top:12px">
+        <div style="width:36px;height:36px;border-radius:50%;border:1px solid #c5a15d;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;color:#c5a15d">GB</div>
+        <div><strong style="font-size:.85rem">Guilherme Biscaia</strong><br><span style="color:#888;font-size:.7rem">Google · Barbearia</span></div>
+      </div>
+    </div><div class="testimonial-card" style="min-width:300px;background:#0a0a0a;border:1px solid rgba(197,161,93,.3);border-radius:12px;padding:20px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <span style="color:#c5a15d;font-size:12px">★★★★★</span>
+        <span style="color:#666;font-size:10px">HÁ 3 MESES</span>
+      </div>
+      <p style="font-size:.9rem;line-height:1.5;margin-bottom:16px;font-style:italic">"Ambiente 5 estrelas, atendimento profissional e ótimo trabalho sempre!"</p>
+      <div style="display:flex;align-items:center;gap:10px;border-top:1px solid #222;padding-top:12px">
+        <div style="width:36px;height:36px;border-radius:50%;border:1px solid #c5a15d;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;color:#c5a15d">HF</div>
+        <div><strong style="font-size:.85rem">Henrique Freitas</strong><br><span style="color:#888;font-size:.7rem">Google · Oficina</span></div>
+      </div>
+    </div><div class="testimonial-card" style="min-width:300px;background:#0a0a0a;border:1px solid rgba(197,161,93,.3);border-radius:12px;padding:20px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <span style="color:#c5a15d;font-size:12px">★★★★★</span>
+        <span style="color:#666;font-size:10px">HÁ 3 MESES</span>
+      </div>
+      <p style="font-size:.9rem;line-height:1.5;margin-bottom:16px;font-style:italic">"A barbearia é sensacional. Ambiente climatizado, barbeiro Alexandre profissional nota 10. Super recomendo!"</p>
+      <div style="display:flex;align-items:center;gap:10px;border-top:1px solid #222;padding-top:12px">
+        <div style="width:36px;height:36px;border-radius:50%;border:1px solid #c5a15d;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;color:#c5a15d">ER</div>
+        <div><strong style="font-size:.85rem">Eric Ribeiro</strong><br><span style="color:#888;font-size:.7rem">Google · Barbearia</span></div>
+      </div>
+    </div><div class="testimonial-card" style="min-width:300px;background:#0a0a0a;border:1px solid rgba(197,161,93,.3);border-radius:12px;padding:20px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <span style="color:#c5a15d;font-size:12px">★★★★★</span>
+        <span style="color:#666;font-size:10px">HÁ 3 MESES</span>
+      </div>
+      <p style="font-size:.9rem;line-height:1.5;margin-bottom:16px;font-style:italic">"Serviço bem feito, profissionais treinados e bom atendimento. Já faz cinco anos que sou cliente."</p>
+      <div style="display:flex;align-items:center;gap:10px;border-top:1px solid #222;padding-top:12px">
+        <div style="width:36px;height:36px;border-radius:50%;border:1px solid #c5a15d;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;color:#c5a15d">LM</div>
+        <div><strong style="font-size:.85rem">Luis Milão</strong><br><span style="color:#888;font-size:.7rem">Google · Academia</span></div>
+      </div>
+    </div><div class="testimonial-card" style="min-width:300px;background:#0a0a0a;border:1px solid rgba(197,161,93,.3);border-radius:12px;padding:20px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <span style="color:#c5a15d;font-size:12px">★★★★★</span>
+        <span style="color:#666;font-size:10px">HÁ 4 MESES</span>
+      </div>
+      <p style="font-size:.9rem;line-height:1.5;margin-bottom:16px;font-style:italic">"O horário marcado é respeitado, o profissional faz o corte conforme o combinado."</p>
+      <div style="display:flex;align-items:center;gap:10px;border-top:1px solid #222;padding-top:12px">
+        <div style="width:36px;height:36px;border-radius:50%;border:1px solid #c5a15d;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;color:#c5a15d">EM</div>
+        <div><strong style="font-size:.85rem">Elson Mainardes</strong><br><span style="color:#888;font-size:.7rem">Google · Clínica</span></div>
+      </div>
+    </div><div class="testimonial-card" style="min-width:300px;background:#0a0a0a;border:1px solid rgba(197,161,93,.3);border-radius:12px;padding:20px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <span style="color:#c5a15d;font-size:12px">★★★★★</span>
+        <span style="color:#666;font-size:10px">HÁ 4 SEMANAS</span>
+      </div>
+      <p style="font-size:.9rem;line-height:1.5;margin-bottom:16px;font-style:italic">"Ótimo atendimento e equipe muito eficaz, trabalho nota 10, super recomendo."</p>
+      <div style="display:flex;align-items:center;gap:10px;border-top:1px solid #222;padding-top:12px">
+        <div style="width:36px;height:36px;border-radius:50%;border:1px solid #c5a15d;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;color:#c5a15d">AS</div>
+        <div><strong style="font-size:.85rem">Alessandro Souza</strong><br><span style="color:#888;font-size:.7rem">Google · Loja</span></div>
+      </div>
+    </div><div class="testimonial-card" style="min-width:300px;background:#0a0a0a;border:1px solid rgba(197,161,93,.3);border-radius:12px;padding:20px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <span style="color:#c5a15d;font-size:12px">★★★★★</span>
+        <span style="color:#666;font-size:10px">HÁ 2 SEMANAS</span>
+      </div>
+      <p style="font-size:.9rem;line-height:1.5;margin-bottom:16px;font-style:italic">"Bom atendimento e experiência no serviço prestado. Agradecemos."</p>
+      <div style="display:flex;align-items:center;gap:10px;border-top:1px solid #222;padding-top:12px">
+        <div style="width:36px;height:36px;border-radius:50%;border:1px solid #c5a15d;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;color:#c5a15d">VG</div>
+        <div><strong style="font-size:.85rem">Vanessa Gonçalves</strong><br><span style="color:#888;font-size:.7rem">Google · Salão</span></div>
+      </div>
+    </div><div class="testimonial-card" style="min-width:300px;background:#0a0a0a;border:1px solid rgba(197,161,93,.3);border-radius:12px;padding:20px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <span style="color:#c5a15d;font-size:12px">★★★★★</span>
+        <span style="color:#666;font-size:10px">HÁ 4 MESES</span>
+      </div>
+      <p style="font-size:.9rem;line-height:1.5;margin-bottom:16px;font-style:italic">"Excelente experiência. Recomendo fortemente. Atendimento de qualidade."</p>
+      <div style="display:flex;align-items:center;gap:10px;border-top:1px solid #222;padding-top:12px">
+        <div style="width:36px;height:36px;border-radius:50%;border:1px solid #c5a15d;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;color:#c5a15d">RB</div>
+        <div><strong style="font-size:.85rem">Ruggiero Blacchi</strong><br><span style="color:#888;font-size:.7rem">Google · Restaurante</span></div>
+      </div>
+    </div><div class="testimonial-card" style="min-width:300px;background:#0a0a0a;border:1px solid rgba(197,161,93,.3);border-radius:12px;padding:20px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <span style="color:#c5a15d;font-size:12px">★★★★★</span>
+        <span style="color:#666;font-size:10px">HÁ 1 MÊS</span>
+      </div>
+      <p style="font-size:.9rem;line-height:1.5;margin-bottom:16px;font-style:italic">"Muito bom, excelentes profissionais, atendimento de qualidade, super recomendo."</p>
+      <div style="display:flex;align-items:center;gap:10px;border-top:1px solid #222;padding-top:12px">
+        <div style="width:36px;height:36px;border-radius:50%;border:1px solid #c5a15d;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;color:#c5a15d">JS</div>
+        <div><strong style="font-size:.85rem">John Silva</strong><br><span style="color:#888;font-size:.7rem">Google · Loja</span></div>
+      </div>
+    </div><div class="testimonial-card" style="min-width:300px;background:#0a0a0a;border:1px solid rgba(197,161,93,.3);border-radius:12px;padding:20px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <span style="color:#c5a15d;font-size:12px">★★★★★</span>
+        <span style="color:#666;font-size:10px">HÁ 4 MESES</span>
+      </div>
+      <p style="font-size:.9rem;line-height:1.5;margin-bottom:16px;font-style:italic">"Frequento a mais confortável e preço justo, profissional um dos melhores."</p>
+      <div style="display:flex;align-items:center;gap:10px;border-top:1px solid #222;padding-top:12px">
+        <div style="width:36px;height:36px;border-radius:50%;border:1px solid #c5a15d;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;color:#c5a15d">DD</div>
+        <div><strong style="font-size:.85rem">Diego Desouza</strong><br><span style="color:#888;font-size:.7rem">Google · Academia</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>@keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}</style><section id="faq" style="padding:80px 20px">
+  <div style="max-width:700px;margin:0 auto">
+    <p style="text-align:center;color:#c5a15d;letter-spacing:3px;font-size:11px;font-weight:700;margin-bottom:10px">DÚVIDAS FREQUENTES</p>
+    <h2 style="text-align:center;font:600 28px 'Space Grotesk',sans-serif;margin-bottom:40px">Perguntas e respostas</h2>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <details style="background:#0f1a2e;border:1px solid rgba(197,161,93,.2);border-radius:14px;padding:0;overflow:hidden">
+        <summary style="padding:20px;cursor:pointer;font-weight:600;font-size:1.05rem">Quanto tempo leva para o site ficar pronto?</summary>
+        <p style="padding:0 20px 20px;color:#aab8ca;line-height:1.6">Landing pages ficam prontas em 5 a 7 dias úteis. Sites institucionais levam de 10 a 15 dias. Lojas virtuais podem levar de 15 a 25 dias, dependendo da quantidade de produtos e funcionalidades.</p>
+      </details>
+      <details style="background:#0f1a2e;border:1px solid rgba(197,161,93,.2);border-radius:14px;padding:0;overflow:hidden">
+        <summary style="padding:20px;cursor:pointer;font-weight:600;font-size:1.05rem">Vocês fazem a hospedagem e o domínio?</summary>
+        <p style="padding:0 20px 20px;color:#aab8ca;line-height:1.6">Sim! Oferecemos pacotes completos com domínio e hospedagem inclusos. Os valores são discriminados na proposta, e você pode escolher entre planos mensais ou anuais conforme sua preferência.</p>
+      </details>
+      <details style="background:#0f1a2e;border:1px solid rgba(197,161,93,.2);border-radius:14px;padding:0;overflow:hidden">
+        <summary style="padding:20px;cursor:pointer;font-weight:600;font-size:1.05rem">Posso atualizar o conteúdo do site depois?</summary>
+        <p style="padding:0 20px 20px;color:#aab8ca;line-height:1.6">Claro! Você pode solicitar alterações a qualquer momento. Também oferecemos treinamento para que você mesmo edite textos e imagens simples, ou pode contratar nosso serviço de manutenção mensal.</p>
+      </details>
+      <details style="background:#0f1a2e;border:1px solid rgba(197,161,93,.2);border-radius:14px;padding:0;overflow:hidden">
+        <summary style="padding:20px;cursor:pointer;font-weight:600;font-size:1.05rem">O site funciona bem no celular?</summary>
+        <p style="padding:0 20px 20px;color:#aab8ca;line-height:1.6">Sim, todos os sites são desenvolvidos com design responsivo. Isso significa que se adaptam automaticamente a celulares, tablets e computadores, garantindo uma experiência perfeita em qualquer dispositivo.</p>
+      </details>
+      <details style="background:#0f1a2e;border:1px solid rgba(197,161,93,.2);border-radius:14px;padding:0;overflow:hidden">
+        <summary style="padding:20px;cursor:pointer;font-weight:600;font-size:1.05rem">Tem garantia se eu não gostar?</summary>
+        <p style="padding:0 20px 20px;color:#aab8ca;line-height:1.6">Sim! Oferecemos 7 dias de garantia após a entrega. Se o site não atender suas expectativas, fazemos os ajustes necessários sem custo adicional ou devolvemos o valor investido.</p>
+      </details>
+      <details style="background:#0f1a2e;border:1px solid rgba(197,161,93,.2);border-radius:14px;padding:0;overflow:hidden">
+        <summary style="padding:20px;cursor:pointer;font-weight:600;font-size:1.05rem">Como funciona o pagamento?</summary>
+        <p style="padding:0 20px 20px;color:#aab8ca;line-height:1.6">Trabalhamos com 50% de entrada para iniciar o projeto e 50% na entrega. Aceitamos PIX, transferência bancária e cartão de crédito. Para projetos maiores, podemos parcelar em até 3 vezes.</p>
+      </details>
     </div>
   </div>
 </section><footer class="reveal">
