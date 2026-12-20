@@ -385,6 +385,37 @@
 .featured-btn{background:linear-gradient(110deg,#2478ed,#39b9e9)}
 .featured-btn:hover{filter:brightness(1.1)}
 @media(max-width:800px){.pricing-grid{grid-template-columns:1fr}.price-card.featured{transform:none}}
+
+.portfolio-section,.testimonials-section,.faq-section,.guarantee-section{padding:70px 20px}
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1000px;margin:0 auto}.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:900px;margin:0 auto}
+.portfolio-card,.testimonial-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:16px;padding:20px;transition:transform .3s,box-shadow .3s}
+.portfolio-card:hover,.testimonial-card:hover{transform:translateY(-5px);box-shadow:0 15px 30px rgba(0,0,0,.25)}
+.portfolio-img{height:120px;border-radius:10px;margin-bottom:12px}
+.portfolio-card h3{font-size:1.1rem;margin-bottom:4px}
+.portfolio-card p,.testimonial-card p{color:var(--text-muted);font-size:0.9rem}
+.testimonial-card strong{display:block;margin-top:12px;color:#6cbcff;font-size:0.85rem}
+.faq-list{max-width:600px;margin:0 auto}
+.faq-item{background:var(--bg-card);border:1px solid var(--border-color);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.faq-item summary{padding:16px;cursor:pointer;font-weight:600}
+.faq-item p{padding:0 16px 16px;color:var(--text-muted);font-size:0.9rem}
+.guarantee-box{background:linear-gradient(135deg,rgba(57,136,255,.1),rgba(86,216,239,.05));border:1px solid rgba(57,136,255,.3);border-radius:20px;padding:30px;max-width:500px;margin:0 auto}
+.guarantee-box h3{margin-bottom:10px}
+.guarantee-box p{color:var(--text-muted)}
+@media(max-width:800px){.portfolio-grid,.testimonials-grid{grid-template-columns:1fr}}
+
+.portfolio-card.premium{background:linear-gradient(145deg,#0f1a2e,#0a1220);border:1px solid rgba(197,161,93,.2);border-radius:16px;overflow:hidden;transition:.4s;min-height:280px}
+.portfolio-card.premium:hover{transform:translateY(-8px);border-color:rgba(197,161,93,.5);box-shadow:0 25px 50px rgba(0,0,0,.4),0 0 30px rgba(197,161,93,.1)}
+.portfolio-img{height:140px;position:relative;overflow:hidden;background-size:cover;background-position:center}
+.portfolio-img.gold-border{background:linear-gradient(135deg,#1a3050,#0d2035)}
+.portfolio-img.purple-border{background:linear-gradient(135deg,#2a1a40,#1a0d28)}
+.portfolio-img.green-border{background:linear-gradient(135deg,#1a3a30,#0d2520)}
+.portfolio-overlay{position:absolute;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;opacity:0;transition:.3s}
+.portfolio-card:hover .portfolio-overlay{opacity:1}
+.portfolio-overlay span{color:white;font-size:.85rem;font-weight:600;letter-spacing:.05em;border:1px solid rgba(255,255,255,.5);padding:8px 16px;border-radius:20px}
+.portfolio-info{padding:18px}
+.portfolio-tag{font-size:.65rem;letter-spacing:.15em;color:#c5a15d;font-weight:700}
+.portfolio-info h3{font-size:1.1rem;margin:6px 0 4px}
+.portfolio-info p{color:var(--text-muted);font-size:.85rem}
 </style>
 </head>
 <body>
@@ -392,7 +423,7 @@
     <a href="#" class="logo-container">
       <div class="logo-text" id="ekyakLogo"></div>
       <span class="logo-sub">Sites Personalizados</span>
-    </a>
+    </div>
     <nav class="nav-menu">
       <a href="#planos">Planos</a>
       <a href="#servicos">Serviços</a>
@@ -572,7 +603,100 @@
     <p style="text-align:center;color:var(--text-muted);font-size:0.85rem;margin-top:30px">Domínio, hospedagem e manutenção aparecem discriminados na proposta.</p>
   </div>
 </section>
-<footer class="reveal">
+
+<!-- PORTFÓLIO -->
+
+
+<!-- DEPOIMENTOS -->
+<section class="testimonials-section" id="depoimentos">
+  <div class="container">
+    <p class="eyebrow" style="text-align:center">DEPOIMENTOS</p>
+    <h2 style="text-align:center;font:600 32px 'Space Grotesk';margin-bottom:30px">O que nossos clientes dizem</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <p>"O site ficou exatamente como eu imaginava. Profissional e moderno."</p>
+        <strong>— Carlos, Barbearia</strong>
+      </div>
+      <div class="testimonial-card">
+        <p>"Aumentei meus agendamentos em 40% depois do site novo."</p>
+        <strong>— Ana, Clínica</strong>
+      </div>
+      <div class="testimonial-card">
+        <p>"Entrega rápida e suporte excelente. Recomendo!"</p>
+        <strong>— Pedro, Loja</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+  <div class="container">
+    <p class="eyebrow" style="text-align:center">DÚVIDAS</p>
+    <h2 style="text-align:center;font:600 32px 'Space Grotesk';margin-bottom:30px">Perguntas frequentes</h2>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>Quanto tempo leva para ficar pronto?</summary>
+        <p>Landing pages em 5–7 dias. Sites institucionais em 10–15 dias. Lojas virtuais em 15–20 dias.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Vocês fazem a hospedagem?</summary>
+        <p>Sim, oferecemos hospedagem e domínio. Os valores aparecem discriminados na proposta.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Posso atualizar o site depois?</summary>
+        <p>Sim. Você pode solicitar alterações ou aprender a editar conteúdos simples.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Tem garantia?</summary>
+        <p>Sim. Se não ficar satisfeito nos primeiros 7 dias, ajustamos sem custo ou devolvemos o valor.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- GARANTIA -->
+<section class="guarantee-section">
+  <div class="container" style="text-align:center">
+    <div class="guarantee-box">
+      <h3>🛡️ Garantia de 7 dias</h3>
+      <p>Se o site não atender suas expectativas, ajustamos sem custo ou devolvemos 100% do valor.</p>
+    </div>
+  </div>
+</section>
+<section id="portfolio" style="padding:80px 20px">
+  <div style="max-width:1000px;margin:0 auto">
+    <p style="text-align:center;color:#6cbcff;letter-spacing:2px;font-size:11px;font-weight:700;margin-bottom:10px">PORTFÓLIO</p>
+    <h2 style="text-align:center;font:600 32px 'Space Grotesk',sans-serif;margin-bottom:10px">Projetos em destaque</h2>
+    <p style="text-align:center;color:#8fa2bd;margin-bottom:40px">Sites exclusivos criados para negócios reais</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
+      <div style="background:#0f1a2e;border:1px solid rgba(197,161,93,.2);border-radius:16px;overflow:hidden">
+        <div style="height:150px;background:url(imagine_images/6e98a6e6-5ff4-40b6-a8e3-3196e3b6317a.jpg) center/cover"></div>
+        <div style="padding:18px">
+          <span style="font-size:11px;letter-spacing:1px;color:#c5a15d;font-weight:700">BARBEARIA</span>
+          <h3 style="margin:8px 0 4px;font-size:1.1rem">Barbearia Premium</h3>
+          <p style="color:#8fa2bd;font-size:.85rem">Site institucional com agendamento</p>
+        </div>
+      </div>
+      <div style="background:#0f1a2e;border:1px solid rgba(197,161,93,.2);border-radius:16px;overflow:hidden">
+        <div style="height:150px;background:url(imagine_images/943496bd-4306-4641-a68d-a3733e49c2d1.jpg) center/cover"></div>
+        <div style="padding:18px">
+          <span style="font-size:11px;letter-spacing:1px;color:#c5a15d;font-weight:700">CLÍNICA</span>
+          <h3 style="margin:8px 0 4px;font-size:1.1rem">Clínica Estética</h3>
+          <p style="color:#8fa2bd;font-size:.85rem">Landing page com resultados</p>
+        </div>
+      </div>
+      <div style="background:#0f1a2e;border:1px solid rgba(197,161,93,.2);border-radius:16px;overflow:hidden">
+        <div style="height:150px;background:url(imagine_images/4d1674fe-41bc-4f82-ba60-b05799470548.jpg) center/cover"></div>
+        <div style="padding:18px">
+          <span style="font-size:11px;letter-spacing:1px;color:#c5a15d;font-weight:700">LOJA</span>
+          <h3 style="margin:8px 0 4px;font-size:1.1rem">Loja de Roupas</h3>
+          <p style="color:#8fa2bd;font-size:.85rem">E-commerce completo</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section><footer class="reveal">
     <p style="margin-top:20px;font-size:0.75rem;opacity:0.5"><a href="admin.html" style="color:#8fa2bd">Área administrativa</a></p>
     <div>© 2026 Ekyak. Todos os direitos reservados.</div>
     <div style="margin-top: 8px;">Sites personalizados com design exclusivo.</div>
