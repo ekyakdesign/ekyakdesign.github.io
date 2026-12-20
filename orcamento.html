@@ -1,52 +1,99 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#04070d">
-<title>Orçamento personalizado | Ekyak</title>
-<meta name="description" content="Conte sua ideia e solicite um orçamento personalizado para identidade visual, logomarcas e artes digitais com a Ekyak.">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Ekyak Design"><meta property="og:title" content="Peça seu orçamento personalizado | Ekyak"><meta property="og:description" content="Conte sua ideia para a equipe Ekyak e comece seu projeto.">
-<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pedir Orçamento — Ekyak</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#04070d;--panel:#09101d;--blue:#2563eb;--cyan:#38bdf8;--muted:#94a3b8;--line:rgba(56,189,248,.22)}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#142b50 0,transparent 48%),var(--bg);color:#f8fafc;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
-header{height:76px;padding:0 max(20px,calc((100% - 1050px)/2));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#060b14e8;position:sticky;top:0;backdrop-filter:blur(14px);z-index:2}
-.brand{text-decoration:none;font-size:1.2rem;letter-spacing:4px;font-weight:900;background:linear-gradient(90deg,#d9faff,#38bdf8,#2563eb);background-clip:text;color:transparent}.back{color:#a9c5e6;text-decoration:none;font-weight:700;font-size:.9rem}
-main{max-width:1050px;margin:0 auto;padding:48px 22px 70px}.intro{text-align:center;max-width:720px;margin:0 auto 32px}.tag{color:#7dd3fc;font-size:.74rem;letter-spacing:2px;font-weight:850;text-transform:uppercase}.intro h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;letter-spacing:-1.2px;margin:13px 0}.intro h1 span{background:linear-gradient(90deg,#38bdf8,#2563eb);background-clip:text;color:transparent}.intro p{color:var(--muted);line-height:1.7}
-.panel{max-width:780px;margin:auto;padding:clamp(20px,4vw,36px);background:linear-gradient(145deg,#0b1628,#080e18);border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 65px #0007}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{display:flex;flex-direction:column;gap:8px}.wide{grid-column:1/-1}label{font-size:.86rem;font-weight:750;color:#d9e8f8}input,select,textarea{width:100%;border:1px solid #263c59;border-radius:11px;background:#050b15;color:#f8fafc;padding:13px 14px;font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:#38bdf8;box-shadow:0 0 0 3px #38bdf825}textarea{min-height:140px;resize:vertical}input::placeholder,textarea::placeholder{color:#687b94}.hint{font-size:.75rem;color:#8194ad;line-height:1.5}.submit{margin-top:22px;width:100%;border:1px solid #58c8ff88;border-radius:12px;padding:15px;background:linear-gradient(120deg,#2563eb,#087fbd);color:#fff;font-size:1rem;font-weight:850;cursor:pointer;box-shadow:0 10px 28px #0756ba40}.submit:hover{filter:brightness(1.12)}.privacy{margin:14px 0 0;text-align:center;color:#8294ad;font-size:.76rem;line-height:1.6}.steps{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin:28px auto 0;color:#9eb1c9;font-size:.82rem}.steps span{display:flex;align-items:center;gap:7px}.steps b{color:#7dd3fc}
-footer{text-align:center;padding:22px;color:#71839b;border-top:1px solid #17263a;font-size:.78rem}
-@media(max-width:620px){header{height:66px;padding:0 16px}main{padding:32px 15px 48px}.grid{grid-template-columns:1fr;gap:15px}.wide{grid-column:auto}.panel{padding:20px 16px}.intro{margin-bottom:24px}}
+:root{--bg:#080d18;--card:#101827;--border:#233149;--text:#edf4ff;--muted:#8fa2bd;--blue:#3988ff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
+.header{padding:20px 40px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.brand{font:700 22px 'Space Grotesk';letter-spacing:-1px;text-decoration:none;color:var(--text)}.brand span{color:#55baff}
+.container{max-width:560px;margin:0 auto;padding:60px 20px}
+.eyebrow{color:#6cbcff;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:700;margin-bottom:12px}
+h1{font:600 36px 'Space Grotesk';margin-bottom:12px}
+.subtitle{color:var(--muted);margin-bottom:32px;line-height:1.6}
+.form{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:32px}
+.field{margin-bottom:20px}
+.field label{display:block;font-size:14px;font-weight:600;margin-bottom:8px}
+.field label span{color:#ff687d}
+.field input,.field select,.field textarea{width:100%;background:#0a1220;border:1px solid #2a3a55;color:var(--text);border-radius:12px;padding:14px;font:inherit;outline:none;transition:border .2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue)}
+.field textarea{min-height:90px;resize:vertical}
+.note{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5}
+.btn{background:linear-gradient(110deg,#6366f1,#a855f7);color:white;border:0;padding:16px;border-radius:14px;font-weight:700;font-size:16px;cursor:pointer;width:100%;margin-top:8px;transition:filter .2s}
+.btn:hover{filter:brightness(1.1)}
+.footer-note{text-align:center;color:var(--muted);font-size:13px;margin-top:16px}
+.success{display:none;text-align:center;padding:40px}
+.success h2{color:#42d69a;margin-bottom:10px}
+@media(max-width:600px){.header{padding:15px 20px}h1{font-size:28px}}
 </style>
 </head>
 <body>
-<header><a class="brand" href="index.html">EKYAK</a><a class="back" href="index.html">← Voltar ao site</a></header>
-<main>
-<section class="intro"><span class="tag">Projeto sob medida</span><h1>Vamos criar algo <span>incrível?</span></h1><p>Conte um pouco sobre sua ideia. A equipe Ekyak recebe os detalhes pelo WhatsApp e conversa com você para entender o projeto e preparar um orçamento.</p></section>
-<section class="panel">
-<form id="quoteForm" aria-label="Solicitação de orçamento personalizado">
-<div class="grid">
-<div class="field"><label for="name">Como podemos chamar você?</label><input id="name" name="name" maxlength="70" placeholder="Seu nome (opcional)"></div>
-<div class="field"><label for="service">O que você precisa? *</label><select id="service" name="service" required><option value="">Selecione um serviço</option><option>Criação de logomarca / identidade visual</option><option>Logo mascote</option><option>Tratamento e melhoria de imagem 4K</option><option>Arte digital / fundo de tela</option><option>Pack de artes para redes sociais</option><option>Outro projeto personalizado</option></select></div>
-<div class="field wide"><label for="brief">Conte sobre sua ideia *</label><textarea id="brief" name="brief" minlength="10" maxlength="1800" required placeholder="Qual é o objetivo do projeto? Que estilo, cores ou elementos você imagina?"></textarea><span class="hint">Não precisa escrever tudo perfeitamente. Algumas informações já ajudam a iniciar a conversa.</span></div>
-<div class="field"><label for="format">Onde pretende usar o material?</label><select id="format" name="format"><option value="Ainda não sei">Ainda não sei</option><option>Redes sociais</option><option>Site ou loja virtual</option><option>Impressão</option><option>Uso pessoal / decoração</option><option>Vários formatos</option></select></div>
-<div class="field"><label for="deadline">Prazo desejado</label><select id="deadline" name="deadline"><option value="A combinar">A combinar</option><option>Sem urgência</option><option>Até 1 semana</option><option>De 1 a 2 semanas</option><option>Tenho uma data específica para combinar</option></select></div>
-<div class="field wide"><label for="reference">Link de referência (opcional)</label><input id="reference" name="reference" type="url" maxlength="300" placeholder="https://..."><span class="hint">Se tiver uma referência pública, cole o link. Não envie senhas ou dados pessoais.</span></div>
+<header class="header">
+  <a href="index.html" class="brand">ekyak<span>.</span></a>
+  <a href="index.html" style="color:var(--muted);text-decoration:none;font-size:14px">← Voltar</a>
+</header>
+<div class="container">
+  <p class="eyebrow">SEU PROJETO COMEÇA AQUI</p>
+  <h1>Fale sobre o seu negócio</h1>
+  <p class="subtitle">Já tem site? A gente analisa o seu, de graça. Ainda não tem? A gente monta uma proposta com formato, prazo e investimento.</p>
+  <form class="form" id="orcForm">
+    <div class="field">
+      <label>Nome <span>*</span></label>
+      <input id="nome" required placeholder="Como podemos chamar você?">
+    </div>
+    <div class="field">
+      <label>WhatsApp <span>*</span></label>
+      <input id="whats" required placeholder="(00) 00000-0000">
+      <p class="note">Usaremos seus dados para responder ao seu pedido. Não envie senhas ou dados sensíveis.</p>
+    </div>
+    <div class="field">
+      <label>Tipo de site</label>
+      <select id="tipo">
+        <option value="">Selecione</option>
+        <option>Landing page</option>
+        <option>Site institucional</option>
+        <option>Loja virtual</option>
+        <option>Portfólio</option>
+        <option>Outro</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Conte mais sobre o projeto</label>
+      <textarea id="detalhes" placeholder="O que você precisa?"></textarea>
+    </div>
+    <button class="btn" type="submit">Quero uma proposta para o meu site</button>
+    <p class="footer-note">Sem compromisso. Depois do envio, o WhatsApp abre com a mensagem.</p>
+  </form>
+  <div class="success" id="success">
+    <h2>✓ Solicitação enviada!</h2>
+    <p>Em breve entraremos em contato pelo WhatsApp.</p>
+    <a href="index.html" class="btn" style="display:inline-block;width:auto;margin-top:20px;text-decoration:none">Voltar ao site</a>
+  </div>
 </div>
-<button class="submit" type="submit">Enviar pedido pelo WhatsApp ↗</button>
-<p class="privacy">O formulário não armazena nem envia seus dados para um servidor. Ao continuar, as informações preenchidas serão organizadas em uma mensagem para o WhatsApp oficial da Ekyak.</p>
-</form>
-</section>
-<div class="steps"><span><b>01</b> Você descreve a ideia</span><span><b>02</b> Conversamos pelo WhatsApp</span><span><b>03</b> Alinhamos o orçamento</span></div>
-</main>
-<footer>© 2026 Ekyak Design &amp; Imagens · WhatsApp (42) 99805-8786</footer>
 <script>
-document.getElementById("quoteForm").addEventListener("submit",function(event){
- event.preventDefault();
- const value=id=>document.getElementById(id).value.trim();
- const lines=["Olá! Gostaria de solicitar um orçamento personalizado com a Ekyak.","", "Nome: "+(value("name")||"Não informado"),"Serviço: "+value("service"),"Descrição do projeto: "+value("brief"),"Uso pretendido: "+value("format"),"Prazo desejado: "+value("deadline")];
- if(value("reference")) lines.push("Referência: "+value("reference"));
- const url="https://wa.me/5542998058786?text="+encodeURIComponent(lines.join("\n"));
- window.open(url,"_blank","noopener,noreferrer");
+document.getElementById('orcForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const nome = document.getElementById('nome').value.trim();
+  const whats = document.getElementById('whats').value.trim();
+  const tipo = document.getElementById('tipo').value || 'Não informado';
+  const detalhes = document.getElementById('detalhes').value.trim() || 'Não informado';
+
+  const msg = encodeURIComponent(`Olá! Quero uma proposta com a Ekyak.\n\nNome: ${nome}\nWhatsApp: ${whats}\nTipo: ${tipo}\nDetalhes: ${detalhes}`);
+  window.open(`https://wa.me/5542998349228?text=${msg}`, '_blank');
+
+  try {
+    const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+    const db = createClient('https://xcfrvvbcditraixeraxp.supabase.co', 'sb_publishable_oVOgHTDOIjNDHq5Nsvjt3Q_XJJmLi7s');
+    await db.from('inquiries').insert({ customer_name: nome, contact: whats, message: `Tipo: ${tipo} | ${detalhes}`, status: 'new' });
+  } catch(err) {}
+
+  document.getElementById('orcForm').style.display = 'none';
+  document.getElementById('success').style.display = 'block';
 });
 </script>
-</body></html>
+</body>
+</html>
