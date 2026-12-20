@@ -72,13 +72,13 @@ table tbody tr:hover{background:rgba(58,123,190,.09)}
 <div class="navlabel">PLATAFORMA</div>
 <button class="navbtn active" data-page="overview"><b>◫</b> Visão geral</button>
 <button class="navbtn" data-page="organizations"><b>▦</b> Clientes e empresas</button>
-<button class="navbtn" data-page="inquiries"><b>✉</b> Solicitações</button>
+<button class="navbtn" data-page="inquiries"><b>✉</b> Solicitações <span class="nav-badge" id="inqBadge" style="display:none">0</span></button>
 <button class="navbtn" data-page="services"><b>◇</b> Serviços</button>
 <button class="navbtn" data-page="projects"><b>▣</b> Projetos</button>
 <button class="navbtn" data-page="tasks"><b>✓</b> Tarefas</button>
 <button class="navbtn" data-page="finance"><b>＄</b> Financeiro</button>
 <button class="navbtn" data-page="crm"><b>◎</b> CRM de clientes</button>
-<button class="navbtn" data-page="notifications"><b>♢</b> Notificações <span class="nav-badge" id="notifBadge" style="display:none">0</span></button>
+<button class="navbtn" data-page="notifications"><b>♢</b> Notificações</button>
 <button class="navbtn" data-page="reports"><b>▤</b> Relatórios</button>
 <div class="navlabel">SISTEMA</div><button class="navbtn" data-page="settings"><b>⚙</b> Configurações</button>
 </aside><main class="main"><canvas id="ribbonGlowCanvas" style="display:none!important" class="ribbon-glow" aria-hidden="true"></canvas>
@@ -136,11 +136,9 @@ function orgName(id){return orgs.find(o=>o.id===id)?.name||'Empresa'}
 function table(rows,heads){if(!rows.length)return '<div class="empty">Nenhum registro encontrado.</div>';return '<table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table>'}
 function renderAll(){
  $('statOrgs').textContent=orgs.length;
- const unreadNotifs = notifications.filter(n=>!n.is_read).length;
  const openInquiries = inquiries.filter(i=>i.status!=='closed').length;
- const total = unreadNotifs + openInquiries;
- const badge = $('notifBadge');
- if(badge){ badge.textContent = total; badge.style.display = total > 0 ? 'inline-block' : 'none'; }$('statPublished').textContent=orgs.filter(o=>o.status==='published').length;$('statInquiries').textContent=inquiries.length;$('statOpen').textContent=inquiries.filter(i=>i.status!=='closed').length;
+ const badge = $('inqBadge');
+ if(badge){ badge.textContent = openInquiries; badge.style.display = openInquiries > 0 ? 'inline-block' : 'none'; }$('statPublished').textContent=orgs.filter(o=>o.status==='published').length;$('statInquiries').textContent=inquiries.length;$('statOpen').textContent=inquiries.filter(i=>i.status!=='closed').length;
  $('orgCount').textContent=orgs.length+' registros';
  const orgRows=orgs.map(o=>'<tr><td><b>'+esc(o.name)+'</b>'+(o.is_demo?' <span class="muted">(demo)</span>':'')+'</td><td>'+esc(o.category||'—')+'</td><td>'+statusPill(o.status)+'</td><td>'+new Date(o.created_at).toLocaleDateString('pt-BR')+'</td><td><div class="rowactions"><button class="smallbtn blue" data-edit="'+o.id+'">Editar</button><button class="smallbtn" data-publish="'+o.id+'">'+(o.status==='published'?'Rascunho':'Publicar')+'</button></div></td></tr>');
  $('orgTable').innerHTML=table(orgRows,['Empresa','Categoria','Status','Cadastro','Ações']);
